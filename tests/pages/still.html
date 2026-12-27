@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Still</title><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="module">
+import {createRenderer,QUALITY,ORIGINAL} from '../../js/renderer.js';
+const c=document.getElementById('c');
+window.shot=(w,h,D,inc,fov,look={},v={},q='high')=>{ if(c.width!==w)c.width=w; if(c.height!==h)c.height=h; window.R??=createRenderer(c);
+ const i=inc*Math.PI/180, az=(v.az||0)*Math.PI/180, s=Math.sin(i),k=Math.cos(i), d=[Math.sin(az)*s,-Math.cos(az)*s,k];
+ const t=performance.now(); R.render({pos:d.map(x=>x*D),forward:d.map(x=>-x),up:[0,0,1],fov:fov*Math.PI/180,time:40,...v},{...ORIGINAL,...look},{...QUALITY[q],scale:1}); R.gl.finish(); const u=c.toDataURL('image/png'); return {u,ms:performance.now()-t,err:R.gl.getError()}; };
+window.ready=true;
+</script>

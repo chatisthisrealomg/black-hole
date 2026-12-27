@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Black holes</title>
+<meta name="claude:search" content="An illustrated website about black holes. The home page opens on a Blender render of a spinning black hole that turns into a live 3D version as you scroll; visitors can orbit it, change its spin, take photos and fall in. Other pages cover the science, the math, the history and hands-on simulations. Dark, cinematic look, similar to the black hole in Interstellar.">
+<meta name="description" content="A spinning black hole you can fly around in your browser, with the science, math and history behind it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Black holes"><meta property="og:description" content="A spinning black hole you can fly around in your browser, with the science, math and history behind it."><meta property="og:image" content="assets/share.jpg">
+<meta name="theme-color" content="#040302">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/original.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#more">Skip the story</a>
+<header class="menu"><b><a href="index.html">Black holes</a></b><nav aria-label="Main"><a href="science.html">Science</a><a href="math.html">Math</a><a href="lab.html">Lab</a><a href="history.html">History</a><a href="how-it-works.html">How it works</a></nav></header>
+
+<div id="stage" tabindex="-1" aria-label="A spinning black hole with a glowing disk of gas. In explore mode, drag or use the arrow keys to move around it.">
+  <canvas id="live" aria-hidden="true"></canvas>
+  <img id="original" src="assets/original.webp" alt="A black hole with an orange disk of gas. The far side of the disk appears as an arch over the top, and the left side is much brighter than the right." width="2000" height="1250">
+</div>
+
+<main class="story">
+  <section><div>
+    <h1>Black holes</h1>
+    <p>This one was made in Blender, with every ray of light bent by Einstein’s equations. Scroll and it turns into a live version, drawn by your own device as you move.</p>
+    <div class="row"><button class="main needgl" data-explore>Fly around it</button><a class="btn" href="#film">Watch the film</a></div>
+  </div></section>
+  <section class="left"><div>
+    <h2>You can see behind it</h2>
+    <p>The disk of gas is flat, like a record. The arch over the top is the <em>far side</em> of that disk. Its light heads up and away, and gravity bends it back toward you.</p>
+    <p>The ring underneath is the far side again, seen from below.</p>
+    <p><a href="science.html#light">Why light bends</a></p>
+  </div></section>
+  <section class="right"><div>
+    <h2>One side glows brighter</h2>
+    <p>The gas circles at a large fraction of the speed of light. On one side it rushes toward you, which makes its light brighter and bluer. On the other it rushes away and fades.</p>
+    <p>It gets hot because the inner gas orbits faster than the gas outside it, and the two rub together.</p>
+    <p><a href="science.html#disk">More about the disk</a></p>
+  </div></section>
+  <section class="left"><div>
+    <h2>Rings inside rings</h2>
+    <p>Look closely at the edge of the dark. Some light circles the hole once before it escapes, some twice, some more. Each trip makes another complete image of the disk, squeezed thinner than the last.</p>
+    <p>In principle the stack never ends.</p>
+    <p><a href="math.html#landmarks">The math of the light ring</a></p>
+  </div></section>
+  <section class="right"><div>
+    <h2>Now stop it spinning</h2>
+    <p>With no spin, the shadow is a perfect circle. The dark area isn’t the hole itself but the region where light gets caught. It looks about 2.6 times as wide as the hole.</p>
+    <p><a href="math.html#landmarks">How big the shadow is</a></p>
+  </div></section>
+  <section class="right"><div>
+    <h2>And spin it up</h2>
+    <p>A spinning black hole drags space around with it. Light moving with the spin can pass closer without being caught, so the shadow slides over and flattens on one side. The disk creeps inward too.</p>
+    <p><a href="science.html#spin">What spin does</a></p>
+  </div></section>
+  <section class="left"><div>
+    <h2>Your turn</h2>
+    <p>Orbit it, change its spin, save a wallpaper, or let go and fall in.</p>
+    <div class="row"><button class="main needgl" id="explore" data-explore>Fly around it</button></div>
+    <noscript><p>The live version needs JavaScript. Everything else on this site works without it.</p></noscript>
+  </div></section>
+</main>
+
+<div class="after" id="more">
+  <section class="band" id="film"><div class="wrap">
+    <h2>KERR, the film this site grew from</h2>
+    <p>Ninety seconds, made in Blender: single rays of light, a hole spun up from rest, a drop through the horizon. Turn the sound on.</p>
+    <video controls preload="none" playsinline poster="assets/original.webp" width="1280" height="800" style="width:100%;border-radius:10px;background:#000"><source src="assets/kerr-film.mp4" type="video/mp4"></video>
+    <p class="credit" style="margin-top:12px">Some parts are exact and some are models. <a href="how-it-works.html#honest">See which is which</a>.</p>
+  </div></section>
+  <section class="band"><div class="wrap doors">
+    <a href="science.html"><img src="assets/film-fall.webp" alt="" loading="lazy" width="1600" height="1000"><h3>Science</h3><p>What they are, how they form, what falling in is like.</p></a>
+    <a href="math.html"><img src="assets/film-rays.webp" alt="" loading="lazy" width="1600" height="1000"><h3>Math</h3><p>From escape velocity to spinning spacetime, in five levels.</p></a>
+    <a href="lab.html"><img src="assets/film-ringing.webp" alt="" loading="lazy" width="1600" height="1000"><h3>Lab</h3><p>Throw light at a black hole. Launch orbits. Crash two together.</p></a>
+    <a href="history.html"><img src="assets/film-spin.webp" alt="" loading="lazy" width="1600" height="1000"><h3>History</h3><p>From a clergyman’s idea in 1783 to the first photograph.</p></a>
+    <a href="how-it-works.html"><img src="assets/film-edge.webp" alt="" loading="lazy" width="1600" height="1000"><h3>How it works</h3><p>The controls, how it’s drawn, and what’s accurate.</p></a>
+  </div></section>
+  <footer><p>The black hole you see is a computed picture, not a photograph. Facts and sources are listed on each page.</p></footer>
+</div>
+
+<div class="hud" id="read" aria-live="off">
+  <div id="modeFly"><div>Distance <b id="rD">40</b> GM/c²</div><div>A clock here runs at <b id="rT">97%</b> speed</div></div>
+  <div id="modeFall" hidden><div>Distance <b id="fR">15</b> GM/c²</div><div>Your clock <b id="fT">0</b> GM/c³ from the horizon</div></div>
+</div>
+<button class="hud" id="exit">Exit</button>
+<div class="hud" id="caption" role="status"></div>
+<div class="hud" id="bar">
+  <div class="row" id="tools"><button class="main" id="fall">Fall in</button><button id="shoot">Take a photo</button><button id="openLook" aria-expanded="false" aria-controls="look">Change it</button><button id="openHelp" aria-expanded="false" aria-controls="help">Controls</button></div>
+  <div id="fallbar"><button id="pause">Pause</button><button id="endFall">Stop falling</button></div>
+</div>
+<section class="hud sheet" id="look" aria-label="Change the black hole" hidden>
+  <h2>Change it</h2>
+  <label class="field"><span>Spin <output id="o-spin"></output></span><input type="range" id="s-spin" min="0" max="0.99" step="0.01"></label>
+  <label class="field"><span>Disk brightness <output id="o-bright"></output></span><input type="range" id="s-bright" min="0" max="2" step="0.02"></label>
+  <label class="field"><span>Disk size <output id="o-outer"></output></span><input type="range" id="s-outer" min="9" max="40" step="1"></label>
+  <label class="field"><span>Disk color <output id="o-heat"></output></span><input type="range" id="s-heat" min="0.3" max="2.6" step="0.05"></label>
+  <label class="field"><span>Bright side, dark side <output id="o-beam"></output></span><input type="range" id="s-beam" min="0" max="1" step="0.05"></label>
+  <label class="field"><span style="align-items:center">Picture quality <select id="quality"><option value="auto">Automatic</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></span></label>
+  <div class="row"><button id="resetLook">Reset to the original</button></div>
+</section>
+<section class="hud sheet" id="help" aria-label="Controls" hidden>
+  <h2>Controls</h2>
+  <dl><dt>Drag</dt><dd>orbit the black hole</dd><dt>Scroll or pinch</dt><dd>move closer or farther</dd><dt>Arrow keys</dt><dd>orbit</dd><dt>+ and −</dt><dd>zoom</dd><dt>Esc</dt><dd>go back</dd></dl>
+  <p style="font-size:15.5px;margin:14px 0 0;color:var(--soft)">Distances are in GM/c², the natural ruler of a black hole. For one as heavy as the Sun, that’s 1.48 km.</p>
+</section>
+<div id="cut" aria-hidden="true"></div>
+<div id="photo" role="dialog" aria-label="Your photo" hidden><img id="shot" alt="Your photo of the black hole"><p id="shotSize"></p><div class="row" style="justify-content:center"><a class="btn main" id="save" download="black-hole.png">Save photo</a><button id="closePhoto">Close</button></div><p class="credit">If saving doesn’t start, press and hold or right-click the picture.</p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
